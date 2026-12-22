@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,19 +16,30 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
+
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@esm/index.d.ts"/>
+
+import { typedndarray, float64ndarray } from '@stdlib/types/ndarray';
 
 /**
-* Initialize a workspace array for performing a real-valued Fourier transform on a one-dimensional double-precision floating-point ndarray.
+* Initializes a workspace array for performing a real-valued Fourier transform on a one-dimensional double-precision floating-point ndarray.
 *
-* @module @stdlib/fft-base-fftpack-ndarray-float64-rffti
+* ## Notes
+*
+* -   The function expects the following ndarrays:
+*
+*     -   a one-dimensional input ndarray.
+*     -   a zero-dimensional ndarray containing the length of the sequence to transform.
+*
+* @param arrays - array-like object containing ndarrays
+* @returns input ndarray
 *
 * @example
 * var Float64Vector = require( '@stdlib/ndarray-vector-float64' );
 * var Int32Tensor0D = require( '@stdlib/ndarray-tensor0d-int32' );
 * var Slice = require( '@stdlib/slice-ctor' );
 * var slice = require( '@stdlib/ndarray-slice' );
-* var rffti = require( '@stdlib/fft-base-fftpack-ndarray-float64-rffti' );
 *
 * var N = 8;
 * var len = new Int32Tensor0D( N );
@@ -47,12 +58,9 @@
 * var factors = slice( w, new Slice( 2*N, ( 2*N ) + 4 ) );
 * // returns <ndarray>[ 8, 2, 2, 4 ]
 */
-
-// MODULES //
-
-var main = require( './main.js' );
+declare function rffti( arrays: [ float64ndarray, typedndarray<number> ] ): float64ndarray;
 
 
 // EXPORTS //
 
-module.exports = main;
+export = rffti;
